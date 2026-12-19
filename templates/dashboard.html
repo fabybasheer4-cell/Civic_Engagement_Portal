@@ -1,22 +1,32 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Resident Home - Civic Portal</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+
     <div class="login-box">
-        <h1>Welcome!</h1>
 
-        <p>You are successfully logged in.</p>
+        <h1>Civic Engagement Portal</h1>
 
-        <h2>Hello, {{ username }}!</h2>
+        <p>Welcome, {{ username }}!</p>
 
-        <p>Your role: {{ role }}</p>
+        <h2>Community Announcements</h2>
+        <p>Stay updated with the latest news from your locality.</p>
 
-        <a href="/logout">Logout</a>
+        <h2>Upcoming Events</h2>
+        <p>Discover events and activities happening in your community.</p>
+
+        <h2>Report a Local Issue</h2>
+        <p>Help improve your locality by reporting problems.</p>
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+
     </div>
+
 </body>
 </html>
