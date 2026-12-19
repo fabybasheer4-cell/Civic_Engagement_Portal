@@ -4,24 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Civic Portal</title>
+    <title>Admin Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
     <div class="login-box">
         <h1>Admin Dashboard</h1>
-
         <p>Welcome, {{ username }}!</p>
 
-        <h2>Manage Announcements</h2>
-        <p>Publish important updates for residents.</p>
+        <h2>Publish Announcement</h2>
 
-        <h2>Manage Events</h2>
-        <p>Add and manage local community events.</p>
+        <form action="{{ url_for('add_announcement') }}" method="POST">
 
-        <h2>Reported Issues</h2>
-        <p>View issues submitted by residents.</p>
+            <label for="title">Announcement Title:</label>
+            <input type="text" id="title" name="title" required>
+
+            <label for="content">Announcement:</label>
+            <textarea id="content" name="content" rows="5"
+                      required></textarea>
+
+            <button type="submit">Publish Announcement</button>
+
+        </form>
+
+        <h2>Published Announcements</h2>
+
+        {% for announcement in announcements %}
+            <div class="announcement-card">
+            <h3>{{ announcement['title'] }}</h3>
+            <p>{{ announcement['content'] }}</p>
+            <small>Published on: {{ announcement['date'] }}</small>
+            </div>
+        {% else %}
+            <p>No announcements published yet.</p>
+        {% endfor %}
 
         <a href="{{ url_for('logout') }}">Logout</a>
     </div>
