@@ -2,18 +2,23 @@
 from flask import Flask, render_template, request, session, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
+import os
 
 app = Flask(__name__)
 app.secret_key = 'civic_portal_secret_key_123'
 
-# Connect to database
+# Get the project folder path
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+
+# Connect to the database in the project folder
 def get_db_connection():
-    conn = sqlite3.connect('database.db')
+    database_path = os.path.join(BASE_DIR, 'database.db')
+    conn = sqlite3.connect(database_path)
     conn.row_factory = sqlite3.Row
     return conn
 
 
-# Create users table
+# Create database tables
 def create_table():
     conn = get_db_connection()
 
@@ -27,6 +32,15 @@ def create_table():
         )
     ''')
 
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS announcements (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            content TEXT NOT NULL,
+            date TEXT NOT NULL
+        )
+    ''')
+
     conn.commit()
     conn.close()
 
@@ -35,17 +49,19 @@ def create_table():
 @app.route('/', methods=['GET', 'POST'])
 def home():
     if request.method == 'POST':
-        username = request.form['username']
+
+        username = request.form['username'].strip()
         password = request.form['password']
 
         conn = get_db_connection()
 
-        user = conn.execute(
-            'SELECT * FROM users WHERE username = ?',
-            (username,)
-        ).fetchone()
-
-        conn.close()
+        try:
+            user = conn.execute(
+                'SELECT * FROM users WHERE username = ?',
+                (username,)
+            ).fetchone()
+        finally:
+            conn.close()
 
         if user and check_password_hash(user['password'], password):
 
@@ -53,17 +69,25 @@ def home():
             session['username'] = user['username']
             session['role'] = user['role']
 
+            if user['role'] == 'admin':
+                return redirect(url_for('admin_dashboard'))
+
             return redirect(url_for('dashboard'))
 
-        else:
-            return "Invalid username or password!"
+        return "Invalid username or password!"
 
     return render_template('login.html')
 
+
+# Resident dashboard
 @app.route('/dashboard')
 def dashboard():
+
     if 'user_id' not in session:
         return redirect(url_for('home'))
+
+    if session['role'] != 'user':
+        return redirect(url_for('admin_dashboard'))
 
     return render_template(
         'dashboard.html',
@@ -71,22 +95,46 @@ def dashboard():
         role=session['role']
     )
 
+
+# Admin dashboard
+@app.route('/admin')
+def admin_dashboard():
+
+    if 'user_id' not in session:
+        return redirect(url_for('home'))
+
+    if session['role'] != 'admin':
+        return redirect(url_for('dashboard'))
+
+    return render_template(
+        'admin_dashboard.html',
+        username=session['username']
+    )
+
+
+# Logout
 @app.route('/logout')
 def logout():
     session.clear()
     return redirect(url_for('home'))
 
+
 # Registration page
 @app.route('/register', methods=['GET', 'POST'])
 def register():
+
     if request.method == 'POST':
-        username = request.form['username']
+
+        username = request.form['username'].strip()
         password = request.form['password']
         confirm_password = request.form['confirm_password']
-        phone_number = request.form['phone_number']
+        phone_number = request.form['phone_number'].strip()
 
         if password != confirm_password:
             return "Passwords do not match!"
+
+        if not username or not password or not phone_number:
+            return "Please fill in all fields!"
 
         hashed_password = generate_password_hash(password)
 
@@ -94,12 +142,16 @@ def register():
 
         try:
             conn.execute(
-                'INSERT INTO users (username, password, phone_number) VALUES (?, ?, ?)',
+                '''
+                INSERT INTO users (username, password, phone_number)
+                VALUES (?, ?, ?)
+                ''',
                 (username, hashed_password, phone_number)
             )
+
             conn.commit()
 
-            return "Registration successful!"
+            return "Registration successful! Please login."
 
         except sqlite3.IntegrityError:
             return "Username already exists!"

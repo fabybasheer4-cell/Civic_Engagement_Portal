@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Civic Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="login-box">
+        <h1>Admin Dashboard</h1>
+
+        <p>Welcome, {{ username }}!</p>
+
+        <h2>Manage Announcements</h2>
+        <p>Publish important updates for residents.</p>
+
+        <h2>Manage Events</h2>
+        <p>Add and manage local community events.</p>
+
+        <h2>Reported Issues</h2>
+        <p>View issues submitted by residents.</p>
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+</body>
+</html>
