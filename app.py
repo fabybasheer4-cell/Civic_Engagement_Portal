@@ -42,6 +42,16 @@ def create_table():
         )
     ''')
 
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS issues (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL,
+            title TEXT NOT NULL,
+            description TEXT NOT NULL,
+            date TEXT NOT NULL
+        )
+    ''')
+
     conn.commit()
     conn.close()
 
@@ -84,9 +94,11 @@ def dashboard():
         return redirect(url_for('admin_dashboard'))
 
     conn = get_db_connection()
+
     announcements = conn.execute(
         'SELECT * FROM announcements ORDER BY id DESC'
     ).fetchall()
+
     conn.close()
 
     return render_template(
@@ -106,15 +118,22 @@ def admin_dashboard():
         return redirect(url_for('dashboard'))
 
     conn = get_db_connection()
+
     announcements = conn.execute(
         'SELECT * FROM announcements ORDER BY id DESC'
     ).fetchall()
+
+    issues = conn.execute(
+        'SELECT * FROM issues ORDER BY id DESC'
+    ).fetchall()
+
     conn.close()
 
     return render_template(
         'admin_dashboard.html',
         username=session['username'],
-        announcements=announcements
+        announcements=announcements,
+        issues=issues
     )
 
 
@@ -131,14 +150,47 @@ def add_announcement():
         return "Please enter both a title and announcement."
 
     conn = get_db_connection()
+
     conn.execute(
         'INSERT INTO announcements (title, content, date) VALUES (?, ?, ?)',
         (title, content, date.today().strftime('%d-%m-%Y'))
     )
+
     conn.commit()
     conn.close()
 
     return redirect(url_for('admin_dashboard'))
+
+
+# Report a local issue
+@app.route('/report_issue', methods=['POST'])
+def report_issue():
+    if 'user_id' not in session or session.get('role') != 'user':
+        return redirect(url_for('home'))
+
+    title = request.form['title'].strip()
+    description = request.form['description'].strip()
+
+    if not title or not description:
+        return "Please fill in all fields."
+
+    conn = get_db_connection()
+
+    conn.execute(
+        '''INSERT INTO issues (username, title, description, date)
+           VALUES (?, ?, ?, ?)''',
+        (
+            session['username'],
+            title,
+            description,
+            date.today().strftime('%d-%m-%Y')
+        )
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect(url_for('dashboard'))
 
 
 # Logout

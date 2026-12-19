@@ -17,23 +17,35 @@
         <h2>Community Announcements</h2>
 
         {% for announcement in announcements %}
-            <div>
+            <div class="announcement-card">
                 <h3>{{ announcement['title'] }}</h3>
                 <p>{{ announcement['content'] }}</p>
                 <small>Published on: {{ announcement['date'] }}</small>
             </div>
-            <hr>
         {% else %}
             <p>No announcements available.</p>
         {% endfor %}
 
-        <h2>Upcoming Events</h2>
-        <p>Discover events and activities happening in your community.</p>
-
         <h2>Report a Local Issue</h2>
-        <p>Help improve your locality by reporting problems.</p>
+        <p>Inform the local administration about problems in your community.</p>
 
-        <a href="{{ url_for('logout') }}">Logout</a>
+        <form action="{{ url_for('report_issue') }}" method="POST">
+
+            <label for="title">Issue Title:</label>
+            <input type="text" id="title" name="title"
+                   placeholder="Example: Road damage" required>
+
+            <label for="description">Issue Description:</label>
+            <textarea id="description" name="description" rows="5"
+                      placeholder="Describe the problem..." required></textarea>
+
+            <button type="submit">Submit Report</button>
+
+        </form>
+
+        <p>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </p>
 
     </div>
 

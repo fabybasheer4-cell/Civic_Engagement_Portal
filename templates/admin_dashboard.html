@@ -10,6 +10,7 @@
 <body>
 
     <div class="login-box">
+
         <h1>Admin Dashboard</h1>
         <p>Welcome, {{ username }}!</p>
 
@@ -21,8 +22,7 @@
             <input type="text" id="title" name="title" required>
 
             <label for="content">Announcement:</label>
-            <textarea id="content" name="content" rows="5"
-                      required></textarea>
+            <textarea id="content" name="content" rows="5" required></textarea>
 
             <button type="submit">Publish Announcement</button>
 
@@ -32,15 +32,31 @@
 
         {% for announcement in announcements %}
             <div class="announcement-card">
-            <h3>{{ announcement['title'] }}</h3>
-            <p>{{ announcement['content'] }}</p>
-            <small>Published on: {{ announcement['date'] }}</small>
+                <h3>{{ announcement['title'] }}</h3>
+                <p>{{ announcement['content'] }}</p>
+                <small>Published on: {{ announcement['date'] }}</small>
             </div>
         {% else %}
             <p>No announcements published yet.</p>
         {% endfor %}
 
-        <a href="{{ url_for('logout') }}">Logout</a>
+        <h2>Reported Local Issues</h2>
+
+        {% for issue in issues %}
+            <div class="announcement-card">
+                <h3>{{ issue['title'] }}</h3>
+                <p>{{ issue['description'] }}</p>
+                <small>Reported by: {{ issue['username'] }}</small><br>
+                <small>Reported on: {{ issue['date'] }}</small>
+            </div>
+        {% else %}
+            <p>No issues reported yet.</p>
+        {% endfor %}
+
+        <p>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </p>
+
     </div>
 
 </body>
