@@ -8,16 +8,23 @@ body {
     color: #17233d;
 }
 
-/* Main content box */
+/* Login and registration cards */
 .login-box {
     width: 90%;
-    max-width: 650px;
+    max-width: 400px;
     background-color: white;
     padding: 30px;
-    margin: 30px auto;
+    margin: auto;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     box-sizing: border-box;
+}
+
+body:has(.login-box) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
 }
 
 /* Headings */
@@ -45,16 +52,16 @@ p {
     line-height: 1.6;
 }
 
-/* Form labels */
+/* Forms */
 label {
     display: block;
     margin-top: 15px;
     font-weight: bold;
 }
 
-/* Input fields and text areas */
 input,
-textarea {
+textarea,
+select {
     width: 100%;
     padding: 12px;
     margin-top: 8px;
@@ -115,9 +122,245 @@ a:hover {
     text-decoration: underline;
 }
 
-/* Horizontal line */
-hr {
-    border: none;
-    border-top: 1px solid #e5eaf2;
-    margin: 20px 0;
+
+/* Resident dashboard */
+.resident-body {
+    padding: 0;
+    display: block;
+    min-height: 100vh;
 }
+
+/* Resident top navigation */
+.topbar {
+    background-color: white;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.topbar h2 {
+    color: #17233d;
+    margin: 0;
+    border: none;
+}
+
+.topbar a {
+    margin-left: 25px;
+}
+
+/* Resident content */
+.resident-content {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.welcome-section {
+    background-color: #e8efff;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.welcome-section h1 {
+    text-align: left;
+}
+
+/* Resident issue form */
+.report-section {
+    display: none;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+.report-section:target {
+    display: block;
+}
+
+/* Hide home while reporting an issue */
+.resident-body:has(#report:target) #home {
+    display: none;
+}
+
+
+/* Admin dashboard */
+.admin-body {
+    padding: 0;
+    display: block;
+    min-height: 100vh;
+}
+
+/* Admin sidebar */
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #17233d;
+    padding: 25px 15px;
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+    color: white;
+    border: none;
+}
+
+.sidebar p {
+    color: #bdc9dc;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 13px;
+    margin: 6px 0;
+    font-weight: normal;
+    border-radius: 6px;
+}
+
+.sidebar a:hover {
+    background-color: #315fc5;
+    text-decoration: none;
+}
+
+/* Admin main content */
+.admin-content {
+    margin-left: 230px;
+    width: calc(100% - 230px);
+    max-width: none;
+    padding: 35px;
+    box-sizing: border-box;
+}
+
+.admin-content h1 {
+    text-align: left;
+}
+
+.admin-section,
+.publish-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+/* Publish announcement section */
+
+/* Dashboard sections */
+
+/* Published announcements */
+.announcements-section {
+    display: none;
+}
+
+.announcements-section:target {
+    display: block;
+}
+
+/* Publish announcement */
+.publish-section {
+    display: none;
+}
+
+.publish-section:target {
+    display: block;
+}
+
+/* Hide home when another section is selected */
+.admin-body:has(#announcements:target) #home,
+.admin-body:has(#publish:target) #home {
+    display: none;
+}
+
+/* Hide other sections when announcements are selected */
+.admin-body:has(#announcements:target) #publish {
+    display: none;
+}
+
+/* Hide other sections when publish is selected */
+.admin-body:has(#publish:target) #announcements {
+    display: none;
+}
+
+
+
+/* Mobile responsive layout */
+@media (max-width: 700px) {
+
+    .topbar {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .topbar a {
+        margin-left: 10px;
+    }
+
+    .resident-content {
+        padding: 18px;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+    }
+
+    .admin-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 18px;
+}
+}
+
+/* Compact issue card layout */
+.issue-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.issue-card {
+    margin: 0;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Compact status form */
+.status-form label {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.status-form select {
+    padding: 9px;
+    margin-top: 6px;
+}
+
+.status-form button {
+    width: auto;
+    padding: 9px 18px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* Responsive issue cards */
+@media (max-width: 900px) {
+    .issue-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

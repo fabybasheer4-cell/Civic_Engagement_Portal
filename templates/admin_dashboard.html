@@ -7,57 +7,139 @@
     <title>Admin Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
 
-    <div class="login-box">
+<body class="admin-body">
 
-        <h1>Admin Dashboard</h1>
-        <p>Welcome, {{ username }}!</p>
+    <div class="sidebar">
 
-        <h2>Publish Announcement</h2>
+        <h2>Civic Portal</h2>
+        <p>Admin Panel</p>
 
-        <form action="{{ url_for('add_announcement') }}" method="POST">
-
-            <label for="title">Announcement Title:</label>
-            <input type="text" id="title" name="title" required>
-
-            <label for="content">Announcement:</label>
-            <textarea id="content" name="content" rows="5" required></textarea>
-
-            <button type="submit">Publish Announcement</button>
-
-        </form>
-
-        <h2>Published Announcements</h2>
-
-        {% for announcement in announcements %}
-            <div class="announcement-card">
-                <h3>{{ announcement['title'] }}</h3>
-                <p>{{ announcement['content'] }}</p>
-                <small>Published on: {{ announcement['date'] }}</small>
-            </div>
-        {% else %}
-            <p>No announcements published yet.</p>
-        {% endfor %}
-
-        <h2>Reported Local Issues</h2>
-
-        {% for issue in issues %}
-            <div class="announcement-card">
-                <h3>{{ issue['title'] }}</h3>
-                <p>{{ issue['description'] }}</p>
-                <small>Reported by: {{ issue['username'] }}</small><br>
-                <small>Reported on: {{ issue['date'] }}</small>
-            </div>
-        {% else %}
-            <p>No issues reported yet.</p>
-        {% endfor %}
-
-        <p>
-            <a href="{{ url_for('logout') }}">Logout</a>
-        </p>
+        <a href="#home">Home</a>
+        <a href="#announcements">Announcements</a>
+        <a href="#publish">Publish an Announcement</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
 
     </div>
+
+    <main class="admin-content">
+
+        <!-- Home: Reported Issues -->
+        <section id="home">
+
+            <h1>Admin Dashboard</h1>
+
+            <div class="admin-section">
+
+                <h2>Reported Local Issues</h2>
+
+                <div class="issue-grid">
+
+                    {% for issue in issues %}
+
+                        <div class="announcement-card issue-card">
+
+                            <h3>{{ issue['title'] }}</h3>
+
+                            <p>{{ issue['description'] }}</p>
+
+                            <small>Reported by: {{ issue['username'] }}</small><br>
+                            <small>Reported on: {{ issue['date'] }}</small>
+
+                            <p>
+                                <strong>Current Status: {{ issue['status'] }}</strong>
+                            </p>
+
+                            <form class="status-form"
+                                  action="{{ url_for('update_issue_status', issue_id=issue['id']) }}"
+                                  method="POST">
+
+                                <label for="status-{{ issue['id'] }}">
+                                    Update Status:
+                                </label>
+
+                                <select id="status-{{ issue['id'] }}" name="status">
+
+                                    <option value="Pending"
+                                        {% if issue['status'] == 'Pending' %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="Resolved"
+                                        {% if issue['status'] == 'Resolved' %}selected{% endif %}>
+                                        Resolved
+                                    </option>
+
+                                </select>
+
+                                <button type="submit">Update</button>
+
+                            </form>
+
+                        </div>
+
+                    {% else %}
+
+                        <p>No issues reported yet.</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Published Announcements -->
+        <section id="announcements" class="announcements-section">
+
+            <h1>Published Announcements</h1>
+
+            <div class="admin-section">
+
+                {% for announcement in announcements %}
+
+                    <div class="announcement-card">
+
+                        <h3>{{ announcement['title'] }}</h3>
+                        <p>{{ announcement['content'] }}</p>
+                        <small>Published on: {{ announcement['date'] }}</small>
+
+                    </div>
+
+                {% else %}
+
+                    <p>No announcements published yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Publish Announcement -->
+        <section id="publish" class="publish-section">
+
+            <h2>Publish Announcement</h2>
+
+            <form action="{{ url_for('add_announcement') }}" method="POST">
+
+                <label for="title">Announcement Title:</label>
+                <input type="text" id="title" name="title" required>
+
+                <label for="content">Announcement:</label>
+                <textarea id="content" name="content"
+                          rows="5" required></textarea>
+
+                <button type="submit">Publish Announcement</button>
+
+            </form>
+
+        </section>
+
+    </main>
 
 </body>
 </html>

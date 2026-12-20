@@ -4,50 +4,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resident Home - Civic Portal</title>
+    <title>Resident Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
 
-    <div class="login-box">
+<body class="resident-body">
 
-        <h1>Civic Engagement Portal</h1>
-        <p>Welcome, {{ username }}!</p>
+    <nav class="topbar">
+        <h2>Civic Portal</h2>
 
-        <h2>Community Announcements</h2>
-
-        {% for announcement in announcements %}
-            <div class="announcement-card">
-                <h3>{{ announcement['title'] }}</h3>
-                <p>{{ announcement['content'] }}</p>
-                <small>Published on: {{ announcement['date'] }}</small>
-            </div>
-        {% else %}
-            <p>No announcements available.</p>
-        {% endfor %}
-
-        <h2>Report a Local Issue</h2>
-        <p>Inform the local administration about problems in your community.</p>
-
-        <form action="{{ url_for('report_issue') }}" method="POST">
-
-            <label for="title">Issue Title:</label>
-            <input type="text" id="title" name="title"
-                   placeholder="Example: Road damage" required>
-
-            <label for="description">Issue Description:</label>
-            <textarea id="description" name="description" rows="5"
-                      placeholder="Describe the problem..." required></textarea>
-
-            <button type="submit">Submit Report</button>
-
-        </form>
-
-        <p>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#report">Report an Issue</a>
             <a href="{{ url_for('logout') }}">Logout</a>
-        </p>
+        </div>
+    </nav>
 
-    </div>
+    <main class="resident-content">
+
+        <section id="home">
+
+            <div class="welcome-section">
+                <h1>Welcome, {{ username }}!</h1>
+                <p>Stay connected with your community.</p>
+            </div>
+
+            <h2>Community Announcements</h2>
+
+            {% for announcement in announcements %}
+                <div class="announcement-card">
+                    <h3>{{ announcement['title'] }}</h3>
+                    <p>{{ announcement['content'] }}</p>
+                    <small>Published on: {{ announcement['date'] }}</small>
+                </div>
+            {% else %}
+                <p>No announcements available.</p>
+            {% endfor %}
+
+        </section>
+
+        <section id="report" class="report-section">
+
+            <h2>Report a Local Issue</h2>
+            <p>Help improve your locality by reporting problems.</p>
+
+            <form action="{{ url_for('report_issue') }}" method="POST">
+
+                <label for="title">Issue Title:</label>
+                <input type="text" id="title" name="title" required>
+
+                <label for="description">Issue Description:</label>
+                <textarea id="description" name="description"
+                          rows="5" required></textarea>
+
+                <button type="submit">Submit Report</button>
+
+            </form>
+
+            <h2>My Reported Issues</h2>
+
+            {% for issue in my_issues %}
+                <div class="announcement-card">
+
+                    <h3>{{ issue['title'] }}</h3>
+                    <p>{{ issue['description'] }}</p>
+
+                    <small>Reported on: {{ issue['date'] }}</small>
+
+                    <p>
+                        <strong>Status: {{ issue['status'] }}</strong>
+                    </p>
+
+                </div>
+            {% else %}
+                <p>You have not reported any issues yet.</p>
+            {% endfor %}
+
+        </section>
+
+    </main>
 
 </body>
 </html>

@@ -52,6 +52,14 @@ def create_table():
         )
     ''')
 
+    # Add status column if it does not already exist
+    columns = conn.execute("PRAGMA table_info(issues)").fetchall()
+
+    if 'status' not in [column['name'] for column in columns]:
+        conn.execute(
+            "ALTER TABLE issues ADD COLUMN status TEXT DEFAULT 'Pending'"
+        )
+
     conn.commit()
     conn.close()
 
@@ -99,12 +107,18 @@ def dashboard():
         'SELECT * FROM announcements ORDER BY id DESC'
     ).fetchall()
 
+    my_issues = conn.execute(
+        'SELECT * FROM issues WHERE username = ? ORDER BY id DESC',
+        (session['username'],)
+    ).fetchall()
+
     conn.close()
 
     return render_template(
         'dashboard.html',
         username=session['username'],
-        announcements=announcements
+        announcements=announcements,
+        my_issues=my_issues
     )
 
 
@@ -177,20 +191,46 @@ def report_issue():
     conn = get_db_connection()
 
     conn.execute(
-        '''INSERT INTO issues (username, title, description, date)
-           VALUES (?, ?, ?, ?)''',
+        '''INSERT INTO issues (username, title, description, date, status)
+           VALUES (?, ?, ?, ?, ?)''',
         (
             session['username'],
             title,
             description,
-            date.today().strftime('%d-%m-%Y')
+            date.today().strftime('%d-%m-%Y'),
+            'Pending'
         )
     )
 
     conn.commit()
     conn.close()
 
-    return redirect(url_for('dashboard'))
+    return redirect(url_for('dashboard') + '#report')
+
+
+# Update issue status
+@app.route('/update_issue_status/<int:issue_id>', methods=['POST'])
+def update_issue_status(issue_id):
+
+    if 'user_id' not in session or session.get('role') != 'admin':
+        return redirect(url_for('home'))
+
+    status = request.form['status']
+
+    if status not in ['Pending', 'Resolved']:
+        return "Invalid issue status."
+
+    conn = get_db_connection()
+
+    conn.execute(
+        'UPDATE issues SET status = ? WHERE id = ?',
+        (status, issue_id)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect(url_for('admin_dashboard'))
 
 
 # Logout
