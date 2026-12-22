@@ -176,6 +176,26 @@ def add_announcement():
     return redirect(url_for('admin_dashboard'))
 
 
+# Delete announcement
+@app.route('/delete_announcement/<int:announcement_id>', methods=['POST'])
+def delete_announcement(announcement_id):
+
+    if 'user_id' not in session or session.get('role') != 'admin':
+        return redirect(url_for('home'))
+
+    conn = get_db_connection()
+
+    conn.execute(
+        'DELETE FROM announcements WHERE id = ?',
+        (announcement_id,)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect(url_for('admin_dashboard') + '#announcements')
+
+
 # Report a local issue
 @app.route('/report_issue', methods=['POST'])
 def report_issue():
@@ -240,20 +260,34 @@ def logout():
     return redirect(url_for('home'))
 
 
+
 # Registration
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
+
         username = request.form['username'].strip()
         password = request.form['password']
         confirm_password = request.form['confirm_password']
         phone_number = request.form['phone_number'].strip()
 
-        if password != confirm_password:
-            return "Passwords do not match!"
+        if not username or not password or not confirm_password or not phone_number:
+            return render_template(
+                'register.html',
+                error="Please fill in all fields!"
+            )
 
-        if not username or not password or not phone_number:
-            return "Please fill in all fields!"
+        if password != confirm_password:
+            return render_template(
+                'register.html',
+                error="Passwords do not match!"
+            )
+
+        if len(phone_number) != 10 or not phone_number.isdigit():
+            return render_template(
+                'register.html',
+                error="Phone number must contain exactly 10 digits!"
+            )
 
         hashed_password = generate_password_hash(password)
         conn = get_db_connection()
@@ -264,16 +298,22 @@ def register():
                    VALUES (?, ?, ?)''',
                 (username, hashed_password, phone_number)
             )
+
             conn.commit()
-            return "Registration successful! Please login."
+
+            return redirect(url_for('home'))
 
         except sqlite3.IntegrityError:
-            return "Username already exists!"
+            return render_template(
+                'register.html',
+                error="Username already exists!"
+            )
 
         finally:
             conn.close()
 
     return render_template('register.html')
+
 
 
 if __name__ == '__main__':

@@ -1,5 +1,8 @@
 
-/* General page styling */
+/* =====================================
+   GENERAL PAGE STYLING
+===================================== */
+
 body {
     background-color: #f4f6f9;
     font-family: Arial, sans-serif;
@@ -8,7 +11,32 @@ body {
     color: #17233d;
 }
 
-/* Login and registration cards */
+
+/* =====================================
+   COMMUNITY BACKGROUND
+===================================== */
+
+body:has(.login-box),
+.resident-body,
+.admin-body {
+    background-image:
+        linear-gradient(
+            rgba(244, 246, 249, 0.65),
+            rgba(244, 246, 249, 0.65)
+        ),
+        url("/static/community-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+
+/* =====================================
+   LOGIN AND REGISTRATION
+===================================== */
+
 .login-box {
     width: 90%;
     max-width: 400px;
@@ -27,7 +55,11 @@ body:has(.login-box) {
     min-height: 100vh;
 }
 
-/* Headings */
+
+/* =====================================
+   HEADINGS
+===================================== */
+
 h1 {
     text-align: center;
     color: #17233d;
@@ -46,13 +78,21 @@ h3 {
     margin-bottom: 8px;
 }
 
-/* Paragraphs */
+
+/* =====================================
+   PARAGRAPHS
+===================================== */
+
 p {
     color: #64748b;
     line-height: 1.6;
 }
 
-/* Forms */
+
+/* =====================================
+   FORMS
+===================================== */
+
 label {
     display: block;
     margin-top: 15px;
@@ -76,7 +116,11 @@ textarea {
     resize: vertical;
 }
 
-/* Buttons */
+
+/* =====================================
+   BUTTONS
+===================================== */
+
 button {
     width: 100%;
     background-color: #315fc5;
@@ -93,7 +137,11 @@ button:hover {
     background-color: #244a9e;
 }
 
-/* Announcement cards */
+
+/* =====================================
+   ANNOUNCEMENT CARDS
+===================================== */
+
 .announcement-card {
     background-color: #f8faff;
     border: 1px solid #e2e9f5;
@@ -111,7 +159,11 @@ button:hover {
     color: #8792a5;
 }
 
-/* Links */
+
+/* =====================================
+   LINKS
+===================================== */
+
 a {
     text-decoration: none;
     color: #315fc5;
@@ -123,14 +175,33 @@ a:hover {
 }
 
 
-/* Resident dashboard */
+/* =====================================
+   ERROR MESSAGE
+===================================== */
+
+.error-message {
+    color: #d32f2f;
+    background-color: #ffebee;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   RESIDENT DASHBOARD
+===================================== */
+
 .resident-body {
     padding: 0;
     display: block;
     min-height: 100vh;
 }
 
-/* Resident top navigation */
+
+/* Top Navigation - Shared by Resident and Admin */
+
 .topbar {
     background-color: white;
     padding: 18px 40px;
@@ -150,7 +221,9 @@ a:hover {
     margin-left: 25px;
 }
 
-/* Resident content */
+
+/* Resident Content */
+
 .resident-content {
     max-width: 950px;
     margin: 35px auto;
@@ -168,7 +241,9 @@ a:hover {
     text-align: left;
 }
 
-/* Resident issue form */
+
+/* Resident Report Section */
+
 .report-section {
     display: none;
     background-color: white;
@@ -181,61 +256,30 @@ a:hover {
     display: block;
 }
 
-/* Hide home while reporting an issue */
+/* Hide Home when Report is selected */
+
 .resident-body:has(#report:target) #home {
     display: none;
 }
 
 
-/* Admin dashboard */
+/* =====================================
+   ADMIN DASHBOARD
+===================================== */
+
 .admin-body {
     padding: 0;
     display: block;
     min-height: 100vh;
 }
 
-/* Admin sidebar */
-.sidebar {
-    width: 230px;
-    height: 100vh;
-    position: fixed;
-    top: 0;
-    left: 0;
-    background-color: #17233d;
-    padding: 25px 15px;
-    box-sizing: border-box;
-}
 
-.sidebar h2 {
-    color: white;
-    border: none;
-}
+/* Admin Content - Same Alignment as Resident */
 
-.sidebar p {
-    color: #bdc9dc;
-    margin-bottom: 30px;
-}
-
-.sidebar a {
-    display: block;
-    color: white;
-    padding: 13px;
-    margin: 6px 0;
-    font-weight: normal;
-    border-radius: 6px;
-}
-
-.sidebar a:hover {
-    background-color: #315fc5;
-    text-decoration: none;
-}
-
-/* Admin main content */
 .admin-content {
-    margin-left: 230px;
-    width: calc(100% - 230px);
-    max-width: none;
-    padding: 35px;
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 20px;
     box-sizing: border-box;
 }
 
@@ -243,89 +287,22 @@ a:hover {
     text-align: left;
 }
 
+
+/* Admin Sections */
+
 .admin-section,
 .publish-section {
     background-color: white;
     padding: 25px;
+    margin-top: 25px;
     border-radius: 10px;
 }
 
-/* Publish announcement section */
 
-/* Dashboard sections */
+/* =====================================
+   ADMIN ISSUE CARDS
+===================================== */
 
-/* Published announcements */
-.announcements-section {
-    display: none;
-}
-
-.announcements-section:target {
-    display: block;
-}
-
-/* Publish announcement */
-.publish-section {
-    display: none;
-}
-
-.publish-section:target {
-    display: block;
-}
-
-/* Hide home when another section is selected */
-.admin-body:has(#announcements:target) #home,
-.admin-body:has(#publish:target) #home {
-    display: none;
-}
-
-/* Hide other sections when announcements are selected */
-.admin-body:has(#announcements:target) #publish {
-    display: none;
-}
-
-/* Hide other sections when publish is selected */
-.admin-body:has(#publish:target) #announcements {
-    display: none;
-}
-
-
-
-/* Mobile responsive layout */
-@media (max-width: 700px) {
-
-    .topbar {
-        padding: 15px;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .topbar a {
-        margin-left: 10px;
-    }
-
-    .resident-content {
-        padding: 18px;
-    }
-
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
-    }
-
-    .sidebar a {
-        display: inline-block;
-        padding: 9px;
-    }
-
-    .admin-content {
-    margin-left: 0;
-    width: 100%;
-    padding: 18px;
-}
-}
-
-/* Compact issue card layout */
 .issue-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -339,7 +316,9 @@ a:hover {
     box-sizing: border-box;
 }
 
-/* Compact status form */
+
+/* Status Form */
+
 .status-form label {
     margin-top: 12px;
     font-size: 14px;
@@ -357,10 +336,314 @@ a:hover {
     font-size: 14px;
 }
 
-/* Responsive issue cards */
+
+/* =====================================
+   ADMIN ANNOUNCEMENTS SECTION
+===================================== */
+
+.announcements-section {
+    display: none;
+}
+
+.announcements-section:target {
+    display: block;
+}
+
+
+/* =====================================
+   ADMIN PUBLISH SECTION
+===================================== */
+
+.publish-section {
+    display: none;
+}
+
+.publish-section:target {
+    display: block;
+}
+
+
+/* Hide Home when another section is selected */
+
+.admin-body:has(#announcements:target) #home,
+.admin-body:has(#publish:target) #home {
+    display: none;
+}
+
+
+/* Hide other sections */
+
+.admin-body:has(#announcements:target) #publish,
+.admin-body:has(#publish:target) #announcements {
+    display: none;
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE DESIGN
+===================================== */
+
 @media (max-width: 900px) {
+
     .issue-grid {
         grid-template-columns: 1fr;
     }
+
 }
 
+
+@media (max-width: 700px) {
+
+    /* Navigation */
+
+    .topbar {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .topbar a {
+        margin-left: 10px;
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+
+
+    /* Resident Content */
+
+    .resident-content {
+        padding: 18px;
+    }
+
+
+    /* Admin Content */
+
+    .admin-content {
+        padding: 18px;
+    }
+
+
+    /* Sections */
+
+    .admin-section,
+    .publish-section {
+        padding: 18px;
+    }
+
+}
+/* ADMIN DASHBOARD */
+
+.admin-content {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 15px 20px;
+}
+
+.admin-body .welcome-section {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 20px 24px;
+    border-radius: 9px;
+    margin-bottom: 25px;
+}
+
+.admin-body .welcome-section h1 {
+    margin: 0 0 7px;
+    font-size: 24px;
+}
+
+.admin-body .welcome-section p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* PAGE HEADINGS */
+
+.reported-section h2,
+.admin-hidden-section h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: -8px;
+    margin-bottom: 18px;
+}
+
+/* PAGE VISIBILITY */
+
+.admin-hidden-section {
+    display: none;
+}
+
+.admin-hidden-section:target {
+    display: block;
+}
+
+.admin-body:has(#resolved:target) #home,
+.admin-body:has(#announcements:target) #home,
+.admin-body:has(#publish:target) #home {
+    display: none;
+}
+
+.admin-body:has(#announcements:target) #resolved,
+.admin-body:has(#publish:target) #resolved,
+.admin-body:has(#resolved:target) #announcements,
+.admin-body:has(#resolved:target) #publish,
+.admin-body:has(#announcements:target) #publish,
+.admin-body:has(#publish:target) #announcements {
+    display: none;
+}
+
+/* COMPACT ISSUE CARDS */
+
+.admin-issue-card {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 15px 18px;
+    margin-bottom: 12px;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #d49a35;
+    border-radius: 8px;
+}
+
+.admin-issue-card.resolved-card {
+    border-left-color: #39845c;
+}
+
+.issue-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.issue-card-top h3 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.admin-issue-description {
+    color: #526477;
+    font-size: 14px;
+    margin: 10px 0;
+    line-height: 1.45;
+}
+
+.issue-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #7b8794;
+    font-size: 12px;
+    padding-top: 9px;
+    border-top: 1px solid #edf0f3;
+}
+
+.status-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 15px;
+    white-space: nowrap;
+}
+
+.status-badge.pending {
+    background: #fff1d6;
+    color: #966000;
+}
+
+.status-badge.resolved {
+    background: #e0f2e7;
+    color: #237344;
+}
+
+/* STATUS UPDATE */
+
+.admin-status-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    align-items: center;
+}
+
+.admin-status-form select {
+    width: 145px;
+    padding: 8px;
+    margin: 0;
+    font-size: 13px;
+}
+
+.admin-status-form button {
+    padding: 9px 13px;
+    font-size: 12px;
+}
+
+.empty-issues {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border-radius: 8px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ANNOUNCEMENTS AND PUBLISH FORM */
+
+.admin-body .announcements-section,
+.admin-body .publish-section {
+    display: none;
+}
+
+.admin-hidden-section form {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 9px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .admin-content {
+        padding: 12px;
+        margin: 18px auto;
+    }
+
+    .admin-body .welcome-section {
+        padding: 17px;
+    }
+
+    .issue-card-top {
+        align-items: flex-start;
+    }
+
+    .admin-status-form {
+        align-items: stretch;
+    }
+
+    .admin-status-form select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .topbar div {
+        gap: 12px;
+    }
+}
+
+/* DELETE ANNOUNCEMENT */
+
+.delete-announcement-form {
+    margin-top: 12px;
+}
+
+.delete-button {
+    background-color: #c0392b;
+    padding: 8px 14px;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+.delete-button:hover {
+    background-color: #962d22;
+}
